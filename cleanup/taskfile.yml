@@ -6,7 +6,8 @@ tasks:
   update:
     desc: Update project dependencies and submodules
     cmds:
-      - git submodule update --remote
+      # --recursive also updates submodules inside submodules, --init checks out new ones
+      - git submodule update --init --recursive --remote
 
   filesystem:
     desc: Cleanup the filesystem for this project
